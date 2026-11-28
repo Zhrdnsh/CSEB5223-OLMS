@@ -236,3 +236,84 @@ This project was developed for educational purposes as part of the Software Cons
 The project follows defined naming conventions, consistent
 code formatting, and function/method modularity standards
 to improve readability and maintainability.
+
+
+## Software Testing (Lab 9)
+
+### Unit Testing
+
+Automated unit testing is implemented using native PHP to verify
+the getter and setter methods of the Product class.
+
+Test file: `tests/product_unit_test.php`
+
+To execute the unit tests, run the following command from the
+project root directory:
+
+```bash
+php tests/product_unit_test.php
+```
+
+The unit tests can be executed independently without starting
+Apache or MySQL.
+
+### Testing Techniques
+
+- Positive testing
+- Negative testing
+- Boundary value analysis
+- Equivalence partitioning
+- Exception testing
+- Edge case testing
+- Regression testing
+
+### Unit Testing Results
+
+| Testing Phase | Total | Passed | Failed | Success Rate |
+|---|---:|---:|---:|---:|
+| Initial Unit Testing | 29 | 29 | 0 | 100% |
+| Additional Edge Case Testing | 31 | 30 | 1 | 96.77% |
+| Regression Testing | 31 | 31 | 0 | 100% |
+
+### Defect Identification and Correction
+
+A price validation defect was identified during additional
+edge case testing.
+
+Small positive prices such as RM0.001 were accepted before
+being rounded to RM0.00.
+
+The Product class was updated to validate the rounded price
+before assigning it to the product attribute.
+
+Regression testing confirmed that all 31 unit test cases
+passed successfully after the correction.
+
+### Integration Testing
+
+Manual integration testing was conducted to verify the
+interaction between system components, including:
+
+- Admin authentication
+- Unauthorized access prevention
+- Product creation, modification and deletion
+- Admin product search
+- Customer product browsing
+- Customer product search
+- Product details retrieval
+- CSRF token validation
+- Admin logout and session management
+
+All 13 main integration test scenarios passed successfully,
+including 15 individual test cases when search subcases
+are counted separately.
+
+### Final Testing Summary
+
+- Unit test cases passed: 31/31
+- Integration test scenarios passed: 13/13
+- Defects identified: 1
+- Identified defects resolved: 1
+
+These results apply to the selected test cases conducted
+in the local development environment.
