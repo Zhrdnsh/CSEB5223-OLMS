@@ -90,23 +90,38 @@ class Product
         return $this->price;
     }
 
-    public function setPrice($price)
-    {
-        if (
-            !is_scalar($price) ||
-            is_bool($price) ||
-            !is_numeric($price) ||
-            !is_finite((float) $price) ||
-            (float) $price <= 0 ||
-            (float) $price > 99999999.99
-        ) {
-            throw new InvalidArgumentException(
-                "Product price must be greater than zero."
-            );
-        }
-
-        $this->price = round((float) $price, 2);
+    
+public function setPrice($price)
+{
+    // Validate the original price input.
+    if (
+        !is_scalar($price) ||
+        is_bool($price) ||
+        !is_numeric($price) ||
+        !is_finite((float) $price) ||
+        (float) $price <= 0 ||
+        (float) $price > 99999999.99
+    ) {
+        throw new InvalidArgumentException(
+            "Product price must be greater than zero " .
+            "and must not exceed RM99999999.99."
+        );
     }
+
+    // Round the price to two decimal places.
+    $roundedPrice = round((float) $price, 2);
+
+    // Prevent small positive prices from becoming zero.
+    if ($roundedPrice <= 0) {
+        throw new InvalidArgumentException(
+            "Product price must be at least RM0.01 after rounding."
+        );
+    }
+
+    // Store the validated price.
+    $this->price = $roundedPrice;
+}
+
 
     // Product Expiry Date
     public function getExpiryDate()
